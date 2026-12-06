@@ -6,7 +6,7 @@ export const metadata = {
 };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="fixmate">
       <body className="min-h-screen bg-base-100">
         {children}
         <Toaster richColors position="top-center" />
