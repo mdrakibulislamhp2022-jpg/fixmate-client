@@ -5,6 +5,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { categories } from "@/lib/categories";
 import { categoryIcons } from "@/lib/categoryIcons";
 import { API_URL } from "@/lib/api";
+
 async function getFeatured() {
   try {
     const res = await fetch(`${API_URL}/api/services?limit=6`, { cache: "no-store" });
@@ -15,25 +16,30 @@ async function getFeatured() {
     return [];
   }
 }
+
 const steps = [
   { icon: FaMagnifyingGlass, title: "Find a Service", text: "Browse approved repair services and pick the technician that fits your need." },
   { icon: FaPaperPlane, title: "Send a Request", text: "Describe the problem, choose a date and send your repair request." },
   { icon: FaWrench, title: "Technician Fixes It", text: "Track the job from accepted to in progress to completed." },
   { icon: FaCreditCard, title: "Pay After Completion", text: "Pay securely online only when the work is delivered." },
 ];
+
 const trust = [
   { icon: FaUserCheck, title: "Verified technicians", text: "Every service is reviewed and approved by our admin team." },
   { icon: FaShieldHalved, title: "Pay after service", text: "No advance payment. You pay only when the job is completed." },
   { icon: FaCircleCheck, title: "Track every step", text: "Requested, accepted, in progress, completed. Always know the status." },
 ];
+
 const stats = [
   { value: "500+", label: "Verified technicians" },
   { value: "12k+", label: "Jobs completed" },
   { value: "100%", label: "Pay after service" },
   { value: "4.8/5", label: "Average rating" },
 ];
+
 export default async function HomePage() {
   const services = await getFeatured();
+
   return (
     <>
       <section className="bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10">
@@ -56,6 +62,7 @@ export default async function HomePage() {
               <span className="flex items-center gap-2"><FaCircleCheck className="text-success" /> Secure Stripe payment</span>
             </div>
           </div>
+
           <div className="relative mx-auto w-full max-w-md pb-10">
             <div className="grid grid-cols-3 gap-4">
               {categories.slice(0, 6).map((c) => {
@@ -80,6 +87,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="mx-auto max-w-7xl px-4 py-16">
         <SectionHeading title="Featured Services" subtitle="The latest repair services from verified technicians." />
         {services.length === 0 ? (
@@ -98,6 +106,7 @@ export default async function HomePage() {
           <Link href="/services" className="btn btn-outline btn-primary">Browse all services <FaArrowRight /></Link>
         </div>
       </section>
+
       <section className="bg-base-200">
         <div className="mx-auto max-w-7xl px-4 py-16">
           <SectionHeading title="How FixMate Works" subtitle="Four simple steps from a broken device to a happy fix." />
@@ -115,6 +124,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="mx-auto max-w-7xl px-4 py-16">
         <SectionHeading title="Popular Categories" subtitle="Pick a category to see matching repair services." />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
@@ -133,6 +143,7 @@ export default async function HomePage() {
           })}
         </div>
       </section>
+
       <section className="bg-base-200">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
           <div>
@@ -160,6 +171,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
       <section className="mx-auto max-w-7xl px-4 py-16">
         <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-primary p-10 text-center text-primary-content md:flex-row md:text-left">
           <div>
