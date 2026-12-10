@@ -19,7 +19,7 @@ export default function ServiceCard({ service }) {
         <div className="mt-auto flex items-center justify-between pt-2">
           <p>
             <span className="text-xs opacity-70">Starting from</span><br />
-            <span className="text-xl font-bold text-primary">${basePrice}</span>
+            <span className="text-xl font-bold text-primary">Tk {basePrice}</span>
           </p>
           <Link href={`/services/${_id}`} className="btn btn-primary btn-sm">View Details</Link>
         </div>
@@ -27,3 +27,4 @@ export default function ServiceCard({ service }) {
     </article>
   );
 }
+

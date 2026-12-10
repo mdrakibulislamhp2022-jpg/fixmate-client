@@ -52,7 +52,7 @@ export default async function ServiceDetailsPage({ params }) {
         <aside className="space-y-6">
           <div className="rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm">
             <p className="text-sm opacity-70">Starting from</p>
-            <p className="text-4xl font-extrabold text-primary">${service.basePrice}</p>
+            <p className="text-4xl font-extrabold text-primary">Tk {service.basePrice}</p>
             <p className="mb-5 mt-1 text-xs opacity-60">You pay only after the job is completed.</p>
             <RequestRepair serviceId={String(service._id)} serviceTitle={service.title} />
           </div>
@@ -79,3 +79,4 @@ export default async function ServiceDetailsPage({ params }) {
     </section>
   );
 }
+
