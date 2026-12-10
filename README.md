@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FixMate
 
-## Getting Started
+Smart Device and Home Appliance Repair Service Platform. Customers find trusted technicians, send repair requests, track jobs and pay online after the work is done.
 
-First, run the development server:
+- Live site: LIVE_URL_HERE
+- Server repository: SERVER_REPO_HERE
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Demo accounts
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@fixmate.com | Admin1234 |
+| Technician | tech1@fixmate.com | Test1234 |
+| Customer | customer1@gmail.com | Test1234 |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Stripe is in test mode. Test card: 4242 4242 4242 4242, any future date, any CVC.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Public pages: home, services with server-side search, filter and sort, service details, about, custom 404
+- Customer: repair requests, My Bookings, cancel while requested, Stripe payment after completion, payment history
+- Technician: add, edit and delete services with image upload, request status pipeline, stats and charts
+- Admin: stats and charts, manage users and roles, approve services, all bookings, transactions
+- BetterAuth login with three roles, protected dashboards, profile update with photo
+- Toasts, loading skeletons, empty states, confirmation modals, responsive design
 
-To learn more about Next.js, take a look at the following resources:
+## npm packages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+next, react, react-dom, better-auth, mongodb, jsonwebtoken, tailwindcss, @tailwindcss/postcss, postcss, daisyui, sonner, react-icons, recharts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Run locally
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npm install, then npm run dev. Create .env.local with MONGODB_URI, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PUBLIC_API_URL, JWT_SECRET and NEXT_PUBLIC_IMGBB_KEY. The API server (server repository) must run on port 5000.
