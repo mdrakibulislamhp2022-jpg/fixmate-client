@@ -68,8 +68,16 @@ export default function MyBookingsPage() {
     }
   };
 
-  const pay = () => {
-    toast.info("Online payment will be enabled in the next step");
+  const pay = async (b) => {
+    try {
+      const res = await apiFetch("/api/payments/create-checkout-session", {
+        method: "POST",
+        body: JSON.stringify({ bookingId: b._id }),
+      });
+      window.location.href = res.url;
+    } catch (err) {
+      toast.error(err.message || "Could not start payment");
+    }
   };
 
   if (error) {
@@ -208,3 +216,4 @@ export default function MyBookingsPage() {
     </div>
   );
 }
+
