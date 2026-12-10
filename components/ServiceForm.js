@@ -21,7 +21,7 @@ export default function ServiceForm({ initial, submitLabel, onSubmit, onCancel }
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/services?limit=50`)
+    fetch(`${(process.env.NEXT_PUBLIC_API_URL || "https://fixmate-server-t7tp.onrender.com")}/api/services?limit=50`)
       .then((r) => r.json())
       .then((data) => {
         const cats = new Set(DEFAULT_CATEGORIES);
@@ -136,3 +136,4 @@ export default function ServiceForm({ initial, submitLabel, onSubmit, onCancel }
     </form>
   );
 }
+
