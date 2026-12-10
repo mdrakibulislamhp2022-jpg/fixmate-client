@@ -2,8 +2,8 @@
 
 Smart Device and Home Appliance Repair Service Platform. Customers find trusted technicians, send repair requests, track jobs and pay online after the work is done.
 
-- Live site: LIVE_URL_HERE
-- Server repository: SERVER_REPO_HERE
+- Live site: https://fixmate-repair-pi.vercel.app
+- Server repository: https://github.com/mdrakibulislamhp2022-jpg/fixmate-server
 
 ## Demo accounts
 
@@ -31,3 +31,4 @@ next, react, react-dom, better-auth, mongodb, jsonwebtoken, tailwindcss, @tailwi
 ## Run locally
 
 npm install, then npm run dev. Create .env.local with MONGODB_URI, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PUBLIC_API_URL, JWT_SECRET and NEXT_PUBLIC_IMGBB_KEY. The API server (server repository) must run on port 5000.
+
